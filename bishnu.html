@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday — HENNA</title>
+  <style>
+    :root{
+      --bg: #ffeef6;
+      --card: #ffffff;
+      --accent: #ff6fa3;
+      --muted: #7a6b7c;
+      font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,183,210,0.18), transparent),
+                  radial-gradient(1000px 400px at 90% 90%, rgba(255,229,240,0.18), transparent),
+                  var(--bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      overflow:hidden;
+    }
+    .card{
+      width:min(760px, 92%);
+      background:var(--card);
+      border-radius:34px;
+      padding:48px 36px;
+      box-shadow: 0 12px 40px rgba(111, 71, 97, 0.12), inset 0 1px 0 rgba(255,255,255,0.6);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before, .card::after{
+      content:''; position:absolute;
+      width:220px; height:220px; border-radius:50%; filter: blur(28px); opacity:0.18;
+    }
+    .card::before{ background: linear-gradient(135deg, rgba(255,111,163,0.35), rgba(255,187,212,0.22)); top:-60px; left:-60px;}
+    .card::after{ background: linear-gradient(135deg, rgba(255,229,240,0.35), rgba(255,152,202,0.22)); bottom:-80px; right:-80px;}
+    
+    /* 🎉 Heading (Dynamic only, no glow/gradient) */
+    h1{
+      margin:0 0 18px 0;
+      font-size:clamp(28px, 4.3vw, 44px);
+      letter-spacing:2px;
+      line-height:1.1;
+      font-weight:700;
+      color:#3b2b32;
+      animation: fadeIn 1.4s ease-out forwards, floatY 3.5s ease-in-out infinite;
+    }
+    h1 span {
+      font-weight:700;
+    }
+
+    /* ✨ Subtitle with floating + fade */
+    .subtitle{
+      color:var(--muted);
+      margin:0 0 26px 0;
+      font-size:15px;
+      opacity:0;
+      animation: fadeIn 2s ease forwards 0.8s, floatY 4s ease-in-out infinite;
+    }
+
+    /* Fade-in animation */
+    @keyframes fadeIn {
+      from {opacity:0; transform: translateY(10px);}
+      to {opacity:1; transform: translateY(0);}
+    }
+
+    /* Floating animation */
+    @keyframes floatY {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* CTA button */
+    .cta{
+      display:inline-block; border:0; background:linear-gradient(180deg,var(--accent), #ff4f86);
+      color:white; padding:12px 22px; font-size:16px; border-radius:999px; cursor:pointer;
+      box-shadow: 0 8px 18px rgba(255,111,163,0.22); transition:transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .cta:active{ transform:translateY(1px) scale(.997); }
+    .cta:hover{ transform:translateY(-4px); box-shadow: 0 18px 30px rgba(255,111,163,0.18); }
+    .page{ min-height:320px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px; }
+
+    /* 📸 Enlarged Circular Photo on Page 2 */
+    .profile-pic {
+      width: 260px;       /* bigger */
+      height: 260px;
+      object-fit: cover;  /* fills container */
+      border-radius: 50%; /* perfect circle */
+      margin: 12px 0 18px 0;
+      box-shadow: 0 10px 28px rgba(255, 111, 163, 0.3);
+      border: 6px solid #fff;
+      transition: transform 0.4s ease;
+    }
+    .profile-pic:hover {
+      transform: scale(1.05); /* hover zoom */
+    }
+
+    /* Typing effect style */
+    #typewriter {
+      max-width: 500px;
+      line-height: 1.6;
+      font-size: 15px;
+      color: var(--muted);
+      white-space: pre-wrap;
+      border-right: 2px solid var(--accent);
+      animation: blink 0.7s step-end infinite;
+      min-height: 120px;
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    @media (max-width:420px){ .card{ padding:28px 18px; } h1{ font-size:26px } }
+  </style>
+</head>
+<body>
+  <main class="card" id="app" role="main">
+
+    <!-- PAGE 1 -->
+    <section id="page1" class="page" aria-hidden="false">
+      <h1>HAPPY BIRTHDAY<br><span> HENNA 🦕🩶🫂</span></h1>
+      <p class="subtitle">Wishing you a day full of love, laughter and all the sweets! 🎂</p>
+      <button class="cta" id="nextBtn">Next</button>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section id="page2" class="page" aria-hidden="true" style="display:none;">
+      <h1 style="font-size:34px;">Surprise!</h1>
+      <img src="HENNA2.jpg" alt="HENNA Photo" class="profile-pic">
+      <p class="subtitle">Hope your day sparkles as much as you do ✨</p>
+      <p style="margin-top:8px; font-size:14px; color:var(--muted)">Love, <strong>HENNA</strong></p>
+      <button class="cta" id="nextBtn2">Next</button>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section id="page3" class="page" aria-hidden="true" style="display:none;">
+      <h1 style="font-size:32px;">For You 💫</h1>
+      <p id="typewriter"></p>
+      <button class="cta" id="backBtn">Back</button>
+    </section>
+
+    <!-- 🎶 Birthday Song -->
+    <audio id="bdaySong" loop>
+      <source src="happy-birthday-334876.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+
+  </main>
+
+  <script>
+    const nextBtn = document.getElementById('nextBtn');
+    const nextBtn2 = document.getElementById('nextBtn2');
+    const backBtn = document.getElementById('backBtn');
+    const p1 = document.getElementById('page1');
+    const p2 = document.getElementById('page2');
+    const p3 = document.getElementById('page3');
+    const song = document.getElementById('bdaySong');
+    const typewriterEl = document.getElementById('typewriter');
+
+    const message = "Happy Birthday to my better half, Happy Birthday to my gossip's Chief Speaker, Happy Birthday Green Dono, Happy Birthday Kitty Katy, Happy Birthday Henna, Happy Birthday Butterfly, Happy Birthday Sipa, Happy Birthday Miku, Happy Birthday Lambu, Happy Birthday Penguin stone receiver, Happy Birthday Harapriya. ❤️";
+
+    function showPage(from, to){
+      from.style.opacity = 1;
+      from.style.transition = 'opacity .28s ease, transform .28s ease';
+      from.style.transform = 'translateY(-8px)';
+      from.style.opacity = 0;
+      setTimeout(()=>{
+        from.style.display = 'none';
+        from.setAttribute('aria-hidden','true');
+        to.style.display = 'flex';
+        to.setAttribute('aria-hidden','false');
+        to.style.opacity = 0;
+        to.style.transform = 'translateY(8px)';
+        to.style.transition = 'opacity .45s ease, transform .45s cubic-bezier(.2,.9,.22,1)';
+        requestAnimationFrame(()=>{ to.style.opacity = 1; to.style.transform = 'none'; });
+      }, 260);
+    }
+
+    function typeWriter(text, element, speed=40){
+      element.textContent = "";
+      let i = 0;
+      function typing(){
+        if(i < text.length){
+          element.textContent += text.charAt(i);
+          i++;
+          setTimeout(typing, speed);
+        } else {
+          element.style.borderRight = "none"; // remove cursor at end
+        }
+      }
+      typing();
+    }
+
+    nextBtn.addEventListener('click', ()=>{
+      showPage(p1, p2);
+      song.play();
+    });
+
+    nextBtn2.addEventListener('click', ()=>{
+      showPage(p2, p3);
+      typeWriter(message, typewriterEl, 40); // ⏩ Faster typing
+    });
+
+    backBtn.addEventListener('click', ()=>{
+      showPage(p3, p1);
+      song.pause();
+      song.currentTime = 0;
+    });
+  </script>
+</body>
+</html>
